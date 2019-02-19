@@ -20,7 +20,7 @@ The following describes **auth-token** and **boadicea**.
 
 All requests to the web-services are made over HTTPS. An authentication token can be requested using the ‘auth-token’ web-service and added to the request authorization headers. Data is sent to the web-service in JSON format and the response can be provided in either JSON or XML format.
 
-**Patient identifiable data is not needed to run the risk calculations and the client software should remove this to de-identify the data before submitting the request to the web-service.** The data will be automatically removed from the BOADICEA server immediately after the calculation has finished and the response is sent. 
+**Patient identifiable data is not needed to run the risk calculations and the client software should remove this to de-identify the data before submitting the request to the web-service.**  
 
 The web-service supports the pedigree data submitted in the CanRisk file format and BOADICEA pedigree data format v4 (see the BOADICEA documentation [Appendix](https://pluto.srl.cam.ac.uk/bd4/v4/docs/BWA_v4_Appendix_A.pdf)). It can be sent either as a ‘pedigree_data’ field in the JSON request or posted as a file. See the example usage below.
 
