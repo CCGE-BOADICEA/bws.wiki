@@ -47,15 +47,15 @@ The web-service supports the pedigree data submitted in the CanRisk file format 
              -H "Accept: application/json"
 
 <a name="results"></a>
-## Results
+## BOADICEA Results
 
-Results are returned in JSON format. The mutation frequency, sensitivity values and cancer incidence rates used in the calculations are reported along with the version of the BOADICEA model and a timestamp. The results for each family in the input are given in 'pedigree_result' as an array and can be identified by their 'family_id'. The **baseline/population**, **lifetime**, **ten year tange (40-49)** and **remaining lifetime** risks are given, see [Cancer Risk Calculations](https://github.com/CCGE-BOADICEA/boadicea/wiki/Cancer-Risk-Calculations).
+Results are returned in JSON format. The mutation frequency, sensitivity values and cancer incidence rates used in the calculations are reported along with the version of the BOADICEA model and a timestamp. The results for each family in the input are given in 'pedigree_result' as an array and can be identified by their 'family_id'. The **baseline/population**, **lifetime**, **ten year range (40-49)** and **remaining lifetime** risks are given.
 
 The **remaining lifetime risks** are given in the 'cancer_risks' array. The **baseline** are given in the 'baseline_cancer_risks' array. **Lifetime** and **10 year age range risks** are given in 'lifetime_cancer_risk' and 'ten_yr_cancer_risk' arrays respectively. The mutation probabilities are given in the 'mutation_probabilties' array for each of the genes.
 
     {
-      "version": "BOADICEA_V10_ver_2_16",
-      "timestamp": "2017-06-16T14:49:39.028628",
+      "version": "BOADICEA_5.0.0",
+      "timestamp": "2019-01-16T14:49:39.028628",
       "mutation_frequency": {
         "UK": {
           "PALB2": 0.000575,
