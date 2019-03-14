@@ -18,7 +18,7 @@ These are the web-services:
 
 The following describes **auth-token** and **boadicea**.
 
-All requests to the web-services are made over HTTPS. An authentication token can be requested using the ‘auth-token’ web-service and added to the request authorization headers. Data is sent to the web-service in JSON format and the response can be provided in either JSON or XML format.
+All requests to the web-services are made over HTTPS. An authentication token can be requested using the ‘auth-token’ web-service and added to the request authorization headers. Data is sent to and from the web-service in JSON format.
 
 **Patient identifiable data is not needed to run the risk calculations and the client software should remove this to de-identify the data before submitting the request to the web-service.**  
 
