@@ -258,17 +258,12 @@ A different HTTP response status is returned depending on the type of error enco
 2. Authentication error returns 401 status (unauthorized).
 3. Pedigree validation errors return 400 status (bad request). The key in the response is one of:
 
-[**'Pedigree File Error'**](#pedigree_file_errs)	- e.g. header errors, wrong no. of columns.
-
-[**'Person Error'**](#person_errs)	 	- e.g. sex of parent validation, ID's alphanumeric.
-
-[**'Pedigree Error'**](#pedigree_errs)	- e.g. no target, duplicate individual.
-
-[**'Cancer Error'**](#cancer_errs)		- e.g. male with ovarian cancer, first breast cancer missing if second present.
- 
-[**'Pathology Error'**](#pathology_errs)	- e.g. pathology results not correctly specified.
-
-[**'Genetic Test Error'**](#genetic_test_errs)	- e.g. mutation status specified if tested.
+* [**'Pedigree File Error'**](#pedigree_file_errs)	- e.g. header errors, wrong no. of columns.
+* [**'Person Error'**](#person_errs)	 	- e.g. sex of parent validation, ID's alphanumeric.
+* [**'Pedigree Error'**](#pedigree_errs)	- e.g. no target, duplicate individual.
+* [**'Cancer Error'**](#cancer_errs)		- e.g. male with ovarian cancer, first breast cancer missing if second present.
+* [**'Pathology Error'**](#pathology_errs)	- e.g. pathology results not correctly specified.
+* [**'Genetic Test Error'**](#genetic_test_errs)	- e.g. mutation status specified if tested.
 
 and the value of the error details why validation has failed, e.g:
 
