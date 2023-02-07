@@ -24,7 +24,7 @@ All requests to the web-services are made over HTTPS. An authentication token ca
 
 **Patient identifiable data is not needed to run the risk calculations and the client software should remove this to de-identify the data before submitting the request to the web-service.**  
 
-The web-service supports the pedigree data submitted in the CanRisk file format and BOADICEA pedigree data format v4 (see the BOADICEA documentation [Appendix](https://pluto.srl.cam.ac.uk/bd4/v4/docs/BWA_v4_Appendix_A.pdf)). It can be sent either as a ‘pedigree_data’ field in the JSON request or posted as a file. See the example usage below.
+The web-service supports the pedigree data submitted in the [CanRisk file format](https://canrisk.atlassian.net/l/cp/FzLEBUP0) and BOADICEA pedigree data format v4. It can be sent either as a ‘pedigree_data’ field in the JSON request or posted as a file. See the example usage below.
 
 <a name="usage"></a>
 ## Usage
