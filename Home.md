@@ -1,9 +1,11 @@
 
+
 #### Table of Contents
 * [Overview](#overview)  
 * [About](#about)  
 * [Usage](#usage)  
-* [BOADICEA Results](#results)  
+* [Results](#results)  
+* [Error Handling](#errs)  
 
 
 <a name="overview"></a>
@@ -248,3 +250,166 @@ The **remaining lifetime risks** are given in the 'cancer_risks' array. The **ba
       ]
     }
 
+<a name="errs"></a>
+## Error Handling
+
+A different HTTP response status is returned depending on the type of error encountered. Before the calculation is run validation of the parameters and pedigree is carried out. These are the errors that can arise:
+1. Missing model parameter (e.g. pedigree data, cancer rates) a 400 status (bad request) is returned.
+2. Authentication error returns 401 status (unauthorized).
+3. Pedigree validation errors return 400 status (bad request). The key in the response is one of:
+
+[**'Pedigree File Error'**](#pedigree_file_errs)	- e.g. header errors, wrong no. of columns
+[**'Person Error'**](#person_errs)	 	- e.g. sex of parent validation, ID's alphanumeric
+[**'Pedigree Error'**](#pedigree_errs)	- e.g. no target, duplicate individual
+[**'Cancer Error'**](#cancer_errs)		- e.g. male with ovarian cancer, first breast cancer missing if second present 
+[**'Pathology Error'**](#pathology_errs)	- e.g. pathology results not correctly specified
+[**'Genetic Test Error'**](#genetic_test_errs)	- e.g. mutation status specified if tested
+and the value of the error details why validation has failed, e.g:
+
+    *"Pedigree Error": "Pedigree (XXX) family members are not physically connected to the target: ['MOO']"*
+
+See below for details of error messages.
+4. Errors from the Fortran return with a 406 status (not acceptable):
+   
+
+     "detail": "Error: 18"
+    
+<a name="pedigree_file_errs"></a>
+## Pedigree File Error
+
+"The first header record in the pedigree file has unexpected characters. The first header record must be 'BOADICEA import pedigree file format 4'."
+
+"Column headers in the pedigree file contains unexpected characters. It must include the 'FamID', 'Target', 'IndivID','FathID' and 'MothID' in columns 1, 3, 4, 5 and 6 respectively."
+
+"A data record has an unexpected number of data items. BOADICEA format 4 pedigree files should have <BOADICEA_PEDIGREE_FORMAT_FOUR_DATA_FIELDS> data items per line."
+
+"Invalid batch file type."
+
+"Invalid BOADICEA import format pathology test option has unexpected characters."
+
+"Program string has unexpected value"
+Pedigree Error
+"A value in the Target data column has been set to <TARGET>. Target column parameters must be set to '0' or '1'."
+
+"Individual ID <INDIVID> appears more than once in the pedigree file."
+
+"Pedigree <FAMID> has either no index or more than 1 index individuals. Only one target can be specified."
+
+"Pedigree <FAMID> has unexpected number of family members pedigree_size”
+
+"Family ID (1st data column) has been set to <FAMID>. Family IDs must be specified with between 1 and <MAX_LENGTH_PEDIGREE_NUMBER_STR>) non-zero number or alphanumeric characters."
+
+"Pedigree <FAMID> family members are not physically connected to the target: unconnected”
+
+"The target's year of birth has been set to <YOB>. This person must be assigned a valid year of birth."
+
+"The target's age has been set to <AGE>. This person must be assigned an age."
+
+"BOADICEA cannot compute mutation carrier probabilities because the target <PID> has a positive genetic test. Also BOADICEA cannot compute breast and ovarian cancer risks because the target is: (1) over <MAX_AGE_FOR_RISK_CALCS> years old or (2) male, or (3) an affected female who has developed contralateral breast cancer, ovarian cancer or pancreatic cancer."
+
+"MZ twin identifier <INDIVID> does not appear twice in the pedigree file. Only MZ twins are permitted in the pedigree, MZ triplets or quads are not allowed."
+
+"Invalid MZ twin character <MZTWIN>. MZ twins must be identified using one of the following ASCII characters: UNIQUE_TWIN_IDS)."
+
+"Monozygotic (MZ) twins identified with the character <MZTWIN> have different parents. MZ twins must have the same parents."
+
+"Monozygotic (MZ) twins identified with the character <MZTWIN> have different years of birth. MZ twins must have the same year of birth."
+
+"Monozygotic (MZ) twins identified with the character <MZTWIN> have different ages. If both MZ twins are alive, they must have the same age at last follow up."
+
+"Monozygotic (MZ) twins identified with the character <MZTWIN> have a different sex. MZ twins must have the same sex."
+
+"Monozygotic (MZ) twins have both had a genetic test, but the genetic test results for these individuals are different. Under these circumstances, the genetic test results must be the same."
+
+"Maximum number of MZ twin pairs has been exceeded. Input pedigrees must have a maximum of <MAX_NUMBER_MZ_TWIN_PAIRS> MZ twin pairs."
+
+"The sex of family member ‘<NAME>’ is invalid. An individuals sex must be specified as 'M' or 'F' only."
+
+<a name="person_errs"></a>
+## Person Error
+
+"A name ‘<NAME>’ is unspecified or is not an alphanumeric string."
+
+"An individual identifier (IndivID column) was specified as <INDIVID>. Individual identifiers must be alphanumeric strings with a maximum of <MAX_FAMILY_ID_STR_LENGTH> characters."
+
+"Father identifier (<FATHID>, FathID column) has unexpected characters. It must be alphanumeric strings with a maximum of <MAX_FAMILY_ID_STR_LENGTH> characters"
+
+"Mother identifier (<MOTHID>, MothID column) has unexpected characters. It must be alphanumeric strings with a maximum of <MAX_FAMILY_ID_STR_LENGTH> characters"
+
+"Family member name has only one parent specified. All family members must have no parents specified (i.e. they must be founders) or both parents specified."
+
+"The mother mothid of family member <INDIVID> is missing from the pedigree."
+
+"The father fathid of family member <INDIVID> is missing from the pedigree."
+
+"The father of family member <INDIVID> is not specified as male. All fathers in the pedigree must have sex specified as 'M'."
+
+"The mother of family member <INDIVID> is not specified as female. All mothers in the pedigree must have sex specified as 'F'."
+
+"The family member <INDIVID> has an invalid vital status (alive must be specified as '0', and dead specified as '1')"
+
+
+"The age specified for family member <INDIVID> has unexpected characters. Ages must be specified with as '0' for unknown, or in the range 1-MAX_AGE”
+
+"The year of birth yob specified for family member <INDIVID> is out of range. Years of birth must be in the range <MIN_YEAR_OF_BIRTH-current_year>.”
+
+"Family member <INDIVID> has been assigned an invalid Ashkenazi origin parameter. The Ashkenazi origin parameter must be set to '1' for Ashkenazi origin, or '0' for not Ashkenazi origin."
+
+"Family member <INDIVID> exeeded the maximum number of siblings <MAX_NUMBER_OF_SIBS_PER_NUCLEAR_FAMILY>."
+
+"Family member <INDIVID> exceeded the maximum number of siblings with the same year of birth exceeded <MAX_NUMBER_OF_SIBS_PER_NUCLEAR_FAMILY_WITH_SAME_YOB>.”
+
+<a name="genetic_test_errs"></a>
+## Genetic Test Error
+
+"Family member <INDIVID> has been assigned an invalid genetic test type. It must be specified with '0' for untested, 'S' for mutation search or 'T' for direct gene test."
+
+"Family member <INDIVID> has been assigned an invalid genetic test result. Genetic test results must be '0' for untested, 'N' for no mutation, 'P' mutation detected."
+
+Family member <INDIVID> has had a genetic test but the corresponding test result has not been specified."
+
+"Family member <INDIVID> has been assigned a genetic test result, but the corresponding genetic test type has not been specified."
+
+"Invalid BOADICEA format four genetic test summary."
+
+<a name="pathology_errs"></a>
+## Pathology Error
+
+"Family member <INDIVID> has been assigned an invalid test_type status. It must be 'N' for negative, 'P' for positive, or '0' for unknown."
+
+"Family member <INDIVID> has not developed breast cancer but has been assigned a breast cancer pathology test result (test_type). Pathology test results can only be assigned to family members who have developed breast cancer."
+
+## Pathology Warnings
+
+These are the rules used to define the breast cancer pathology representation in BOADICEA format:
+
+RULES = "Please note the following rules for breast cancer pathology data: (1) if an individual's ER status is unspecified, no pathology information for that individual will be taken into account in the calculation; (2) if a breast cancer is ER positive, no other pathology information for that individual will be taken into account in the calculation; (3) if a breast cancer is ER negative, information on PR and HER2 for that individual will only be taken into account in the calculation if both PR and HER2 are specified; and (4) an individual's CK14 and CK5/6 status will only be taken into account in the calculation if both CK14 and CK5/6 are specified and the breast cancer is triple negative (ER negative, PR negative and HER2 negative). "
+
+Below are warnings that accompany the BOADICEA results.
+
+"Incomplete data record in the pedigree: family member <INDIVID> has an unspecified ER status, but another pathology parameter (PR, HER2, CK14 or CK5/6) has been specified <RULES>. As a result, this individual's pathology information will not be taken into account in this case."
+
+"Incomplete data record in the pedigree: family member <INDIVID> has a breast cancer pathology where PR status is specified but HER2 status is unspecified (or vice versa). <RULES>. As a result, PR and HER2 status will not be taken into account in this case."
+
+"Incomplete data record in the pedigree: family member <INDIVID> has a breast cancer pathology where only CK14 or CK5/6 status has been specified. <RULES>. As a result, CK14 and CK5/6 status will not be taken into account in this case."
+
+"Incomplete data record in your pedigree: family member <INDIVID> has a breast cancer pathology where CK14 or CK5/6 status is specified but the breast cancer pathology is not triple negative (ER negative, PR negative and HER2 negative). <RULES>. As a result, CK14 and CK5/6 status will not be taken into account in this case."
+
+"Incomplete data record in your pedigree: family member <INDIVID> has a breast cancer pathology that is ER positive, where an additional pathology parameter (PR, HER2, CK14 or CK5/6) has been specified. <RULES>. As a result, only ER positive status will be taken into account in this case."
+
+<a name="cancer_errs"></a>
+## Cancer Error
+
+"Family member <INDIVID> has an age at cancer diagnosis (ctype)specified as <AGE>. Age at cancer diagnosis must be set to '0' for unaffected, 'AU' for affected at unknown age, or specified with an integer in the range 1-<MAX_AGE>."
+
+“Family member <INDIVID> has been assigned an age at cancer diagnosis that exceeds age at last follow up. An age at cancer diagnosis must not exceed an age at last follow up."
+
+"Family member <INDIVID> is male but has been assigned an ovarian cancer diagnosis."
+
+"Family member <INDIVID> is female but has been assigned an prostate cancer diagnosis."
+
+"Family member <INDIVID> has had contralateral breast cancer, but the age at diagnosis of the first breast cancer is missing."
+
+Family member <INDIVID> has had contralateral breast cancer, but the age at diagnosis of the first breast cancer exceeds that of the second breast cancer."
+
+"Family member <INDIVID> has had contralateral breast cancer, but the age at diagnosis of the first breast cancer is missing."
